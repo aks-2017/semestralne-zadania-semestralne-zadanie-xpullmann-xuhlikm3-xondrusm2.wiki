@@ -33,6 +33,9 @@ Na začiatku prehľadávania tabuľky tokov (_flow table_), sa najprv prejde do 
 
 Aplikácia bude spravovať Firewall ACL (DFW Table1) tabuľky pre všetky _forwardery_ spravované kontrolérom. Informácie o obsahu FirewalALC na _forwarderoch_, si bude aplikácia vedieť stiahnuť a skontrolovať so svojou lokálnou verziou (napr. Aby mala aplikácia po reštartovaní aktuálne informácie). V aplikácií budú zobrazené informácie o sieťovej topológií.
 
+### Obrázok 1 Architektúra navrhovaného systému
+![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-74148-74196-65786/blob/master/docs/pics/tables_internal.jpg)
+
 ## 2.2. Návrh grafického rozhrania
 
 Grafické rozhranie ponúka používateľovi jednoduchý prístup ku topológii a prístupovým zoznamom. Vybraním _forwareru_ z ponuky si vie pozrieť aktuálne aplikované ACL, vybrane zmazať a/alebo pridať nové.
