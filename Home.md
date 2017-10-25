@@ -90,4 +90,4 @@ Aplikácia pravidiel prístupových zoznamov pre jednotlivé forwardery je nasle
 | 3 | FW3 | deny tcp 10.0.0.0 0.0.0.255 host 10.0.0.3 eq 80 |
 | 4 | FW3 | permit ip any any (implicitne na konci) |
 
-Všetky pravidlá v tomto scenári sú aplikované na všetkých portoch forwaderov vo vstupnom smere.
+Všetky pravidlá v tomto scenári sú aplikované na všetkých portoch forwarderov vo vstupnom smere.
