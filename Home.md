@@ -40,7 +40,8 @@ Aplikácia bude spravovať Firewall ACL (DFW Table1) tabuľky pre všetky _forwa
 
 Grafické rozhranie ponúka používateľovi jednoduchý prístup ku topológii a prístupovým zoznamom. Vybraním _forwareru_ z ponuky si vie pozrieť aktuálne aplikované ACL, vybrane zmazať a/alebo pridať nové.
 
-
+### Obrázok 2 Mockup grafického rozhrania
+![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-74148-74196-65786/blob/master/docs/pics/mockup.jpg)
 
 ##   2.3. Logický dátový model
 
@@ -54,11 +55,15 @@ Logický dátový model odráža vnútornú štruktúru medzi jednotlivými prvk
 
 ACL Rule – samotné pravidlo prístupového zoznamu, podľa ktorého prebieha porovnávanie premávky a následná akcia.
 
+### Obrázok 3 Logický dátový model
+![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-74148-74196-65786/blob/master/docs/pics/data_model.jpg)
 
 # Overenie riešenia
 ##   3.1. Testovacia topológia
 
 Nasledujúci obrázok odzrkadľuje vzorovú topológiu, pre ktorú je možné použiť testovacie scenáre uvedené v časti 5 – testovacie scenáre.
+
+![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-74148-74196-65786/blob/master/docs/pics/testing_topo.jpg)
 
 ##   3.2. Testovacie scenáre
 
