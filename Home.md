@@ -1,3 +1,27 @@
+## Slovenská technická univerzita v Bratislave
+
+Fakulta informatiky a informačných technológií
+
+Ilkovičova 2, 842 16 Bratislava 4
+
+# Building L2-L4 Firewall Using SDN
+
+# Amandeep Kaur, Vikramjit Singh
+
+# Internation Conference on Advancement in Engineering, Applied Sciene and Management
+
+# _publikované 18. júna 2017_
+
+[http://www.conferenceinfo.org/admin/resources/project/paper/f201706221498157068.pdf](http://www.conferenceinfo.org/admin/resources/project/paper/f201706221498157068.pdf)
+
+## Návrh riešenia
+
+Marko Ondruš
+
+Jakub Pullmann
+
+Matej Uhlík
+
 1. 1.Analýza
 
 1.
@@ -31,3 +55,60 @@ Na nasledujúcom obrázku môžeme vidieť, tabuľku _forwarderu_ a _Distributed
 Na začiatku prehľadávania tabuľky tokov (_flow table_), sa najprv prejde do tabuľky 1, kde budú uložené naše pravidlá, zadané cez grafické rozhranie aplikácie. Pri smerovaní sa _forwarder_ najprv pozrie do tejto tabuľky, vďaka návestiu &quot;_GoTO Table 1_&quot;, na začiatku tabuľky 0. V prípade zhody pravidla s práve analyzovaným paketom, sa pozrie na akciu. Akcia sa nachádza na konci pravidla v DFW, tabuľke 1. Keď sa tam nachádza _continue,_ tak sa vráti do tabuľky 0, a pokračuje v klasickom L2 smerovaní. V prípade prítomnosti akcie _drop_, sa nevracia do tabuľky 0, a rovno sa paket zahadzuje. Keď sa prejde celá tabuľka 1, a nenájde sa pravidlo, ktoré by sa zhodovalo s práve analyzovaným paketom, prejde sa plynulo pomocou pravidla _continue_ bez ďalších parametrov, späť do tabuľky 0.
 
 Aplikácia bude spravovať Firewall ACL (DFW Table1) tabuľky pre všetky _forwardery_ spravované kontrolérom. Informácie o obsahu FirewalALC na _forwarderoch_, si bude aplikácia vedieť stiahnuť a skontrolovať so svojou lokálnou verziou (napr. Aby mala aplikácia po reštartovaní aktuálne informácie). V aplikácií budú zobrazené informácie o sieťovej topológií.
+
+
+1.
+  1. 2.Návrh grafického rozhrania
+
+Grafické rozhranie ponúka používateľovi jednoduchý prístup ku topológii a prístupovým zoznamom. Vybraním _forwareru_ z ponuky si vie pozrieť aktuálne aplikované ACL, vybrane zmazať a/alebo pridať nové.
+
+
+1.
+  1. 3.Logický dátový model
+
+Logický dátový model odráža vnútornú štruktúru medzi jednotlivými prvkami aplikácie. V našom návrhu uvažujeme štyri objekty:
+
+**Controller -** Obsahuje informácie o kontroléry (IP adresa, číslo portu...) a zoznam forwarderov, ktoré spravuje.
+
+**Forwarder -** Obsahuje informácie o forwardery (názov, tabuľka tokov...) a prístupové zoznamy pre firewall spravovaný aplikáciou.
+
+**Firewall ACL** - Obsahuje informácie o pravidlách firewallu (ACL Rule), podľa ktorých sa rozhoduje, či paket prepošle ďalej, alebo ho zahodí.
+
+ACL Rule – samotné pravidlo prístupového zoznamu, podľa ktorého prebieha porovnávanie premávky a následná akcia.
+
+
+
+1.
+  1. 4.Testovacia topológia
+
+Nasledujúci obrázok odzrkadľuje vzorovú topológiu, pre ktorú je možné použiť testovacie scenáre uvedené v časti 5 – testovacie scenáre.
+
+
+
+1.
+  1. 5.Testovacie scenáre
+
+Predpokladáme nasledujúce pridelenie IP adries pre koncové uzly:
+
+| Zariadenie | IP adresa |
+| --- | --- |
+| Host 1 | 10.0.0.1 |
+| Host 2 | 10.0.0.2 |
+| Host 3 | 10.0.0.3 |
+
+Aplikácia pravidiel prístupových zoznamov pre jednotlivé forwardery je nasledovná:
+
+| Poradie v FW ACL | Forwarder | Pravidlo |
+| --- | --- | --- |
+| 1 | FW1 | deny tcp host 10.0.0.2 any eq ssh |
+| 2 | FW1 | permit tcp 10.0.0.0 0.0.0.255 any eq ssh |
+| 3 | FW1 | permit ip any any (implicitne na konci) |
+| 1 | FW2 | deny udp any any eq tftp |
+| 2 | FW2 | deny icmp 10.0.0.0 0.0.0.255 host 10.0.0.2 |
+| 3 | FW2 | permit ip any any (implicitne na konci) |
+| 1 | FW3 | deny tcp any host 10.0.0.2 eq telnet |
+| 2 | FW3 | permit tcp any any eq telnet |
+| 3 | FW3 | deny tcp 10.0.0.0 0.0.0.255 host 10.0.0.3 eq 80 |
+| 4 | FW3 | permit ip any any (implicitne na konci) |
+
+Všetky pravidlá v tomto scenári sú aplikované na všetkých portoch forwaderov vo vstupnom smere.
