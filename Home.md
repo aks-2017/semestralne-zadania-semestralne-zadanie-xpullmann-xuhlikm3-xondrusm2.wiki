@@ -23,7 +23,7 @@ Vychádzame z implementácie aplikácie L2-L4 Firewall pre SDN kontrolér z čl�
 
 Naše riešenie pre aplikovanie pravidiel firewallu využíva proaktívny prístup, čiže pravidlá sa pridajú a aplikujú do tabuliek tokov hneď po pridaní. Taktiež uvažujeme nie jeden, ale viacero forwarderov v zapojenej topológii, pričom používateľ bude mať možnosť si v aplikácií zvoliť, na ktorom prepínači chce sieťovú komunikáciu blokovať. Samozrejme bude k dispozícii aj možnosť zvoliť všetky súčasne. Používateľovi sa zobrazí aj informácia o aktuálnej sieťovej topológii, podľa ktorej môže ľahšie uvažovať aplikovanie pravidiel.
 
-# 2.Návrh
+# 2. Návrh
 
 ##  2.1. Funkcia firewallu v SDN
 
@@ -33,14 +33,14 @@ Na začiatku prehľadávania tabuľky tokov (_flow table_), sa najprv prejde do 
 
 Aplikácia bude spravovať Firewall ACL (DFW Table1) tabuľky pre všetky _forwardery_ spravované kontrolérom. Informácie o obsahu FirewalALC na _forwarderoch_, si bude aplikácia vedieť stiahnuť a skontrolovať so svojou lokálnou verziou (napr. Aby mala aplikácia po reštartovaní aktuálne informácie). V aplikácií budú zobrazené informácie o sieťovej topológií.
 
-### Obrázok 1 Flow tabulky forwarderu
+### Obrázok 1: Tabuľka tokov forwarderu
 ![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-74148-74196-65786/blob/master/docs/pics/tables_internal.jpg)
 
 ## 2.2. Návrh grafického rozhrania
 
 Grafické rozhranie ponúka používateľovi jednoduchý prístup ku topológii a prístupovým zoznamom. Vybraním _forwareru_ z ponuky si vie pozrieť aktuálne aplikované ACL, vybrane zmazať a/alebo pridať nové.
 
-### Obrázok 2 Mockup grafického rozhrania
+### Obrázok 2: Mockup grafického rozhrania
 ![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-74148-74196-65786/blob/master/docs/pics/mockup.jpg)
 
 ##   2.3. Logický dátový model
@@ -53,12 +53,12 @@ Logický dátový model odráža vnútornú štruktúru medzi jednotlivými prvk
 
 **Firewall ACL** - Obsahuje informácie o pravidlách firewallu (ACL Rule), podľa ktorých sa rozhoduje, či paket prepošle ďalej, alebo ho zahodí.
 
-ACL Rule – samotné pravidlo prístupového zoznamu, podľa ktorého prebieha porovnávanie premávky a následná akcia.
+**ACL Rule** – samotné pravidlo prístupového zoznamu, podľa ktorého prebieha porovnávanie premávky a následná akcia.
 
-### Obrázok 3 Logický dátový model
+### Obrázok 3: Logický dátový model
 ![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-74148-74196-65786/blob/master/docs/pics/data_model.jpg)
 
-# Overenie riešenia
+# 3. Overenie riešenia
 ##   3.1. Testovacia topológia
 
 Nasledujúci obrázok odzrkadľuje vzorovú topológiu, pre ktorú je možné použiť testovacie scenáre uvedené v časti 5 – testovacie scenáre.
