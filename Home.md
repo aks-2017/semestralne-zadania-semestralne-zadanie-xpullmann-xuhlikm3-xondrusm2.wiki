@@ -61,7 +61,7 @@ Logický dátový model odráža vnútornú štruktúru medzi jednotlivými prvk
 # 3. Overenie riešenia
 ##   3.1. Testovacia topológia
 
-Nasledujúci obrázok odzrkadľuje vzorovú topológiu, pre ktorú je možné použiť testovacie scenáre uvedené v časti 5 – testovacie scenáre.
+Nasledujúci obrázok odzrkadľuje vzorovú topológiu, pre ktorú je možné použiť testovacie scenáre uvedené v časti 3.2 – testovacie scenáre.
 
 ![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-74148-74196-65786/blob/master/docs/pics/testing_topo.jpg)
 
