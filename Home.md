@@ -5,9 +5,9 @@
 
 ## **1.1. SDN - softvérovo definované siete**
 
-SDN využíva princíp fyzickej separácie sieťovej vrstvy riadenia od smerovacej vrstvy. Bežné sieťové zariadenia, tu vystriedali kontrolér _a forwarder._Kontrolérovláda _forwardery_ a určuje kam majú smerovať správy. Následne si _forwarder_ plní svoju tabuľku tokov, aby podľa nej mohol smerovať pakety, na ktoré sa už predtým pýtal kontroléra.
+SDN využíva princíp fyzickej separácie sieťovej vrstvy riadenia od smerovacej vrstvy. Bežné sieťové zariadenia, tu vystriedali kontrolér a forwarder._Kontrolérovláda forwardery a určuje kam majú smerovať správy. Následne si forwarder plní svoju tabuľku tokov, aby podľa nej mohol smerovať pakety, na ktoré sa už predtým pýtal kontroléra.
 
-Táto architektúra je dynamická, škálovateľnejšia, lacnejšia, rýchlejšia a vhodná pre vysokú záťaž siete_._ Rozdeľuje sieťové a smerovacie funkcie, a tak nám umožňuje priamo naprogramovať kontrolu nad sieťou. Takže pri zmenách už nie je potrebné, konfigurovať niekoľko smerovačov v topológii, ale stačí naprogramovať jeden kontrolér.
+Táto architektúra je dynamická, škálovateľnejšia, lacnejšia, rýchlejšia a vhodná pre vysokú záťaž siete. Rozdeľuje sieťové a smerovacie funkcie, a tak nám umožňuje priamo naprogramovať kontrolu nad sieťou. Takže pri zmenách už nie je potrebné, konfigurovať niekoľko smerovačov v topológii, ale stačí naprogramovať jeden kontrolér.
 
 ## **1.2. Firewall**
 
