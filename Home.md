@@ -9,9 +9,9 @@ SDN využíva princíp fyzickej separácie sieťovej vrstvy riadenia od smerovac
 
 Táto architektúra je dynamická, škálovateľnejšia, lacnejšia, rýchlejšia a vhodná pre vysokú záťaž siete. Rozdeľuje sieťové a smerovacie funkcie, a tak nám umožňuje priamo naprogramovať kontrolu nad sieťou. Takže pri zmenách už nie je potrebné, konfigurovať niekoľko smerovačov v topológii, ale stačí naprogramovať jeden kontrolér.
 
-## **1.2. Firewall
+## 1.2. Firewall
 
-Dá sa preložiť ako &quot;ochrana pred neoprávneným prístupom&quot;. Je to sieťové zariadenie, alebo v iných prípadoch softvér, ktorého úlohou je na základe pravidiel, filtrovať premávku a odfiltrovať tak nechcenú komunikáciu, alebo najlepšie útok. V sieti by sa mal nachádzať najbližšie k pripojeniu do verejnej siete, dokonca by mal oddeľovať privátnu od verejnej, pretože tam najlepšie odchytí hneď podozrivú komunikáciu. **       **
+Dá sa preložiť ako &quot;ochrana pred neoprávneným prístupom&quot;. Je to sieťové zariadenie, alebo v iných prípadoch softvér, ktorého úlohou je na základe pravidiel, filtrovať premávku a odfiltrovať tak nechcenú komunikáciu, alebo najlepšie útok. V sieti by sa mal nachádzať najbližšie k pripojeniu do verejnej siete, dokonca by mal oddeľovať privátnu od verejnej, pretože tam najlepšie odchytí hneď podozrivú komunikáciu.
 
 ## **1.3. ACL**
 
